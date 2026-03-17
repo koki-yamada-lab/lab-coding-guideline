@@ -50,6 +50,19 @@ img[alt~="center"] {
 
 「守破離」という言葉があるように，まずは**ルールを遵守することで実装の「型」を身につけ，応用できるようになること**を目指しましょう．ルールを課している意図がわからない・運用上問題が発生している場合は，適宜指導教員に伝えてください．場合によっては，ガイドラインの変更を検討します．
 
+---
+
+# この資料のライセンス
+
+この資料は以下のGitHubリポジトリで，**CC BY-NC 4.0 ライセンス**の下で公開されています．
+
+https://github.com/koki-yamada-lab/lab-coding-guideline
+
+研究室運営でGitHubの運用方法やコードレビューについて公開されている資料があまりなかったので，他の研究室運営をされている方々にも使いやすくなるようCC BY-NC 4.0ライセンスで公開しました．この資料はMarpを使って書いているので，markdownで簡単に改変もできます．何か気づいた点があったり，改善した方が良い点があれば上記のGitHubリポジトリにIssue/Pull Requestをあげるか，下記，山田の連絡先までご連絡いただけるとありがたいです．
+
+Twitter: [@KokiYamada6](https://x.com/KokiYamada6)
+E-mail: k-yamada@go.tuat.ac.jp
+
 
 ---
 
@@ -75,14 +88,12 @@ img[alt~="center"] {
 - リポジトリのルール
 - GitHub flowに基づく開発
 
-## コードレビュー
+## [コードレビュー](#コードレビューについて)
 
 - Copilotによるコードレビュー
 - 教員によるコードレビュー
 
-## 運用例: 研究における実装の流れ
-
-## ディレクトリ構成
+## [ディレクトリ構成](#ディレクトリ構造を整理する)
 
 - Pythonの場合
 - Matlabの場合
@@ -136,21 +147,29 @@ img[alt~="center"] {
 
 ## 研究室のリポジトリテンプレートを利用する
 
-新しくリポジトリを作るときには，研究室のテンプレートを使いましょう．テンプレートリポジトリを開き右上の緑色の`Use this template`を選ぶとこのテンプレートを使ってリポジトリを作ることができます．
+新しくリポジトリを作るときには，研究室のテンプレートを使うのを推奨します．テンプレートリポジトリを開き右上の緑色の`Use this template`を選ぶとこのテンプレートを使ってリポジトリを作ることができます．(研究室メンバーは以下のリンクからリポジトリに飛べます)
 
-### `lab-template-python`
+### [`lab-template-python`](https://github.com/koki-yamada-lab/lab-template-python/tree/main)
 
 python用のテンプレート．パッケージ管理は`uv`で行う．デフォルトで`ruff`, `pytest`が入っている．`pyproject.toml`，`vscode`のデバッグや保存時に`ruff`が自動で走る設定等がなされている．
 
-### `lab-template-python-devcontainer`
+### [`lab-template-python-devcontainer`](https://github.com/koki-yamada-lab/lab-template-python-devcontainer)
 
-`devcontainer`の設定がなされたpython用のテンプレート．深層学習を使うプロジェクトだと`cuda`をdockerで指定できて何かと便利なので，このテンプレートを推奨．このテンプレートを使う場合はdockerの設定をしておく必要がある．
+`devcontainer`の設定がなされたpython用のテンプレート．GPUを使うプロジェクトだと`cuda`をdockerで指定できて何かと便利なので，このテンプレートを推奨．このテンプレートを使う場合はdockerの設定をしておく必要がある．
 
 ---
 
-### `lab-template-matlab`
+### [`lab-template-matlab`](https://github.com/koki-yamada-lab/lab-template-matlab)
 
 MATLAB用のテンプレート．MATLABのProject機能を使うようにしており，Pathの設定が楽になる．
+
+## 外部の方へ
+
+研究室で使っている上記のプライベートリポジトリのテンプレートとほぼ同じものを，外部に向けて公開しています．
+
+- [lab-template-python-public](https://github.com/koki-yamada-lab/lab-template-python-public)
+- [lab-template-python-devcontainer-public](https://github.com/koki-yamada-lab/lab-template-python-devcontainer-public)
+- [lab-template-matlab-public](https://github.com/koki-yamada-lab/lab-template-matlab-public)
 
 ---
 
@@ -331,7 +350,7 @@ Issueで記述した内容について実装を進めていきます．ここで
 3. PRをmergeせずにcloseする
 4. branchを削除する
 
-手順が多いので，詳細は[こちら]()を参照してください．
+手順が多いので，詳細は[こちら](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/docs/negative-result-branch-handling-manual.md)を参照してください．
 
 ---
 
@@ -484,6 +503,33 @@ GitHub Copilotにお願いしすぎてPremium rquestを使い切っても，Budg
 
 ---
 
+## Copilotのレビューをカスタマイズする
+
+`custom instruction file`を設定することで，コードレビューに関してコンテキストを与えることができます．
+
+### リポジトリ単位で`custom instruction`を設定する
+
+リポジトリ内に`.github/copilot-instructions.md`作り，その中で指示を記載することで，copilotにコンテキストを与えることができます．さらに`.github/instructions`ディレクトリを作り，その中に`path-specific custom instructions`を設定可能です．この機能を使うと，`python`に対する指示や`MATLAB`に対する指示を個別に設定可能です．また，`excludeAgent`を活用することで，コードレビューのみで適用されるコンテキストも与えることが可能．
+
+**注意**: Copilot code reviewでは，`custom instruction file`の最初の4000文字までしか読んでくれないので，4000字以内で記載しましょう．
+
+[参考: Customizing Copilot's reviews with custom instructions](https://docs.github.com/ja/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review#customizing-copilots-reviews-with-custom-instructions)
+
+---
+
+## 研究室で現在使っている`custom instructions`
+
+
+以下を参照してください（リンクから飛べます）．使っていくうちにコードレビューをカスタマイズしたくなったら，各自のリポジトリで自分用にカスタマイズしていってください．(`lab-template`のリポジトリでは以下の設定がデフォルトで入ってます)
+
+- [`.github/copilot-instructions.md`](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/.github/copilot-instructions.md)
+- [`.github/instructions/code-review.instructions.md`](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/.github/instructions/code-review.instructions.md)
+- [`.github/instructions/python.instructions.md`](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/.github/instructions/python.instructions.md)
+- [`.github/instructions/matlab.instructions.md`](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/.github/instructions/matlab.instructions.md)
+
+
+---
+
 # 教員によるレビュー
 
 教員が全メンバーの全PRにコードレビューするのは不可能なので，教員によるレビューを以下のタイミングで依頼してください．
@@ -506,7 +552,7 @@ GitHub Copilotにお願いしすぎてPremium rquestを使い切っても，Budg
 - 実験設定がconfig化されているか？
 - 実験の再現に必要な情報が保存されているか？
 - 必要な中間ファイル等が保存されているか？
-- tainなどのメインの処理と図の作成のプログラムが分離されているか？
+- trainなどのメインの処理と図の作成のプログラムが分離されているか？
 
 ### もちろん上記以外のタイミングでもレビューして欲しい内容があれば，PRやdraft PRを出して，slackの`#実装関連`に連絡してくれれば対応します！
 
@@ -516,7 +562,7 @@ GitHub Copilotにお願いしすぎてPremium rquestを使い切っても，Budg
 
 ## Reviewer (レビューする人)
 
-- 人ではなくコード/設計/再現性にコメントしましょう．**攻撃的なコメントは絶対NGです**．
+- 人ではなくコード/設計/再現性にコメントしましょう．**攻撃的なコメントは絶対NGです (当然，教員もこのルールを守ります)**．
 - 指摘は「理由＋提案」をセットで書きましょう．
 - コメントに対してラベルをつけましょう．(後述します)
 
@@ -541,8 +587,7 @@ GitHub Copilotにお願いしすぎてPremium rquestを使い切っても，Budg
 
 ### ラベルを`Saved replies`に設定する
 
-これらのラベルをGitHubの`Saved replies`に登録すると，レビューコメントをするときに便利です．設定方法は[こちら]()にまとめています．
-
+これらのラベルをGitHubの`Saved replies`に登録すると，レビューコメントをするときに便利です．設定方法は[こちら](https://github.com/koki-yamada-lab/lab-coding-guideline/blob/main/docs/saved_replies_setting.md)にまとめています．Reviewerを担当する人は登録しておきましょう！
 
 ---
 
@@ -561,25 +606,261 @@ GitHub Copilotにお願いしすぎてPremium rquestを使い切っても，Budg
 
 ---
 
+# コードレビューのまとめ
 
+### 毎回のPull requestでGitHub Copilotによるレビューを受ける
 
----
+- `main`へmergeする前に必ずCopilotによるレビューを受ける
+- `custom instractions`を設定し，コンテキストを与える
 
-# Pull requestの参考資料
+### 教員によるレビューは以下のタイミングで必ず受ける
 
-以下の資料が参考になります．
-
-[GitHub Docs: pull requestを作成](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
-GitHub公式サイトでpull requestの作成方法が説明されています
-
-[GitHub Docs: pull requestでの変更をレビューする](https://docs.github.com/ja/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests)
-GitHub公式サイトでpull requestでの変更をレビューする方法が説明されています
-
-[CyberAgent AI Lab研修 / チーム開発から学ぶコードレビューのお作法](https://speakerdeck.com/chck/code-review-in-a-team)
-CyberAgentのAI Labの研修資料が公開されています．コードレビューのお作法やベストプラクティスがまとまっているので，チーム開発をする人は必見です
+- GitHub flowを初めて実践するメンバーの最初の3回のPR
+- 研究対象とする課題のベースライン手法の実装を完了したとき
+- 提案手法がおおよそ固まり，本格的に論文に載せる実験を開始するとき
 
 ---
 
+# ディレクトリ構造を整理する
 
 ---
 
+# ディレクトリ構造を整理しよう
+
+研究を始めたての学生が踏むアンチパターンの一つが，ディレクトリ構造を整理せずに，全てのコードを一つのディレクトリにまとめてしまうことです．ディレクトリをきちんと整理することは可読性や再現性にも直結します．
+
+ここでは，pythonとMATLABを使う研究プロジェクトのディレクトリ構造を説明します．
+
+---
+
+# Pythonプロジェクトのディレクトリ構造
+
+Pythonのプロジェクトでは以下のディレクトリ構造を使います．`lab-template-python`のテンプレートリポジトリではこのディレクトリ構造を採用しています．
+
+```
+project/
+├── .gitignore                # Gitの管理から外すファイル・ディレクトリを設定
+├── .python-version           # uvが生成するPythonバージョン情報
+├── README.md                 # プロジェクト概要
+├── pyproject.toml            # Pythonパッケージ設定
+├── uv.lock                   # uvが生成する依存関係ロックファイル
+├── configs/                  # configファイルを保存
+├── data/                     # データセットを保存
+├── docs/                     # ドキュメントや実験ノートを保存
+├── models/                   # 保存した学習済みモデルを保存
+├── outputs/                  # 実験結果を保存
+├── scripts/                  # 実行スクリプトを保存
+├── src/                      # 自作の関数やクラスを保存
+└── tests/                    # テストコードを保存
+```
+
+---
+
+## `configs`ディレクトリ
+
+実験を行うときにはスクリプト内にハイパーパラメータをハードコードするのはNGです．configファイルからハイパーパラメータを読み込むのを基本としましょう．`configs/`はこのconfigファイルを保存するためのディレクトリです．
+
+configファイルをどう使うのが良いのかについては[機械学習プロジェクトにおける実験管理](https://www.docswell.com/s/2625216247/ZQXY9J-2026-02-02-185832#p38)を読みましょう．
+
+山田はconfigファイルを読み込むのに`omegaconf`を使っていますが，各々好きなものを使って構いません．
+
+---
+
+## `data`ディレクトリ
+
+このフォルダには実データを配置します．ここには容量の大きいデータを置くことが想定されているので`.gitignore`でGitの管理からはずしておきましょう．また，以下のようにサブディレクトリに分けておくのも良いでしょう．
+
+```
+data/                   # データセット
+├── raw/                # 生データ (未処理)
+├── processed/          # 前処理済みデータ
+├── simulation/         # シミュレーションデータ
+```
+
+---
+
+## `docs`ディレクトリ
+
+このプロジェクトに関するドキュメント，実験ノートを配置します．実験ノートのテンプレートは以下を使うのが良いでしょう．
+
+```markdown
+# 実験：<実験タイトル>
+
+- GitHub Issue Number: `#<Issue No.>`
+- Config: `configs/xxxx.yaml` 
+- Command: `uv run python <実行ファイル名>`
+- Outputs: `<実験結果の出力先のpath>`
+- Notes: GPU=..., dataset version=...
+
+## 問い・仮説
+
+## 実験内容
+
+## わかったこと
+
+## 次に検証すべきこと (あれば書く)
+
+```
+
+また，gitで管理できないのでドキュメントを作るのにwordを使うのはやめましょう．基本markdownで良いです．
+
+---
+
+## `models`ディレクトリ
+
+学習済みのモデルはこのディレクトリに置きます．機械学習のモデルは基本容量が大きいので，`.gitignore`でGitの管理から外しておきましょう．機械学習モデルを扱わないプロジェクトなら，このディレクトリは削除してしまっても良いです．
+
+## `outputs`ディレクトリ
+
+プログラムを実行して得られるログ・実験結果を保存するディレクトリです．これも`.gitignore`でGitの管理から外しておきましょう．また，以下のように研究段階に応じて出力の保存先を分けておくと後々参照しやすくなります．
+
+```
+├── outputs/                 # 実験結果（git管理しない）
+│   ├── explore/             # 試行錯誤・デバッグといった探索段階の実験の出力先
+│   ├── paper/               # 論文に載せる実験の出力先
+│   └── tuning/              # チューニング用
+```
+
+また，上記以外のディレクトリ以外にも，卒論に載せる実験用のディレクトリ (例: `bachelor_thesis`) などを作ったり，学会原稿に載せる実験用のディレクトリ(例: `sips2026`) などを作ると良いです．
+
+---
+
+## `scripts`ディレクトリ
+
+エントリポイント (プログラムが実行される際に最初に処理が開始されるコードのこと) となるスクリプトをここに置きます．つまり，`uv run python scripts/<実行するスクリプト>.py`のように呼ぶためのファイル群を`scripts/`に置きます．
+
+### 注意すること
+
+- 再利用したい処理やロジックは関数化・クラス化して`src/`に置き，`scripts/`からそれらを呼ぶ形にしましょう
+- scriptsで利用するハイパーパラメータや設定等はハードコーディングせず，`configs/`にあるconfigファイルを読み込み実行するようにしましょう
+
+---
+
+`scripts/`の**第1階層は処理の種類**で分けておくのがおすすめです．以下はあくまで一例です．
+
+```
+scripts/
+├── data/                        # データ生成・前処理用のスクリプト
+│   ├── build_dataset.py
+│   └── simulate_gmrl.py
+├── training/                    # 学習用のスクリプト
+│   ├── train_gnn.py
+│   └── resume_training.py
+├── evaluation/                  # 評価用のスクリプト 
+│   ├── eval_checkpoint.py
+│   └── benchmark_baselines.py
+├── plots/                       # 可視化用のスクリプト
+│   ├── plot_main_results.py
+│   └── make_ablation_table.py
+├── experiments/                 # 実験用のスクリプト 
+│   ├── exp01_baseline/
+│   │   ├── run.py
+│   │   ├── sweep.py
+│   │   └── README.md
+│   └── exp02_robustness/
+│       ├── run.py
+│       └── README.md
+└── tools/                       # ユーティリティ用のスクリプト
+    ├── inspect_dataset.py
+    ├── migrate_config.py
+    └── clean_outputs.py
+```
+
+---
+
+## `src`ディレクトリ
+
+自作のライブラリ（関数やクラス等）を置くためのディレクトリです．以下のような`src`レイアウトを採用することが多いです．[（参考：src レイアウト対フラットレイアウト）](https://packaging.python.org/ja/latest/discussions/src-layout-vs-flat-layout/)
+
+以下の`my_project`の構造はあくまで一例です．
+
+```
+├── src/
+│   └── my_project/         
+│       ├── data/           # データ処理用スクリプト
+│       ├── models/         # モデルの定義
+│       ├── training/       # 学習関連スクリプト
+│       ├── evaluation/     # 評価関連スクリプト
+│       └── utils/          # 汎用関数
+```
+
+`uv init`で`--lib`オプションをつけると，`src`レイアウトでプロジェクトを初期化してくれます ([uv公式: Creating projects](https://docs.astral.sh/uv/concepts/projects/init/#libraries))．ここで，`my_project`の部分がライブラリ名に対応します．詳しくは過去の`uv`の講義資料を参考にしましょう．
+
+---
+
+## `tests`ディレクトリ
+
+テストコードを置くディレクトリです．`pytest`については[過去の講義資料](https://www.docswell.com/s/2625216247/5EY3VN-2025-11-27-194038)を参考にしましょう．
+
+## その他のディレクトリ
+
+- `.venv/`: pythonの仮想環境で作られるディレクトリ．Gitで管理しないように気を付ける．
+- `.github/`: `copilot`のcustom instructionsを置いたり，issue templateを置く．研究室のgithub organizationではすでにissue，PRのテンプレートが設定されているので，それを上書きする必要があれば設定する．
+- `.vscode/`: `vscode`のデバッグ設定等を置く
+- `.devcontainer/`: `devcontainer`を使う場合はここに設定ファイルを置く．
+
+---
+
+# MATLABプロジェクトのディレクトリ構造
+
+MATLABのプロジェクトでは以下のディレクトリ構造を使います．`lab-template-matlab`のテンプレートリポジトリではこのディレクトリ構造を採用しています．
+
+```
+project/
+├── .gitignore                # Gitの管理から外すファイル・ディレクトリを設定
+├── README.md                 # プロジェクト概要
+├── configs/                  # configファイルを保存
+├── data/                     # データセットを保存
+├── docs/                     # ドキュメントや実験ノートを保存
+├── models/                   # 保存した学習済みモデルを保存
+├── outputs/                  # 実験結果を保存
+├── resources/                # MATLABのプロジェクト定義ファイルが保存される
+├── scripts/                  # 実行スクリプトを保存
+├── src/                      # 自作の関数やクラスを保存
+└── tests/                    # テストコードを保存
+```
+
+Pythonとほぼ同じなので，注意が必要な部分だけ説明します．
+
+---
+
+## `configs/`ディレクトリ
+
+MATLABでは，pythonのようにconfigファイルから設定を読み込んで実験を行うという機能がそこまで充実していません．基本的には，設定ファイルを`json`で書いて，MATLABの`jsoncode`で読み込むという運用になるかと思います．もしくは，configを構造体で記述し，それを返す関数をconfigとして扱うという運用でも良いかもしれません．
+
+MATLABでhydra.utils.instantiateを使ったconfig管理をある程度再現する方法については，リポジトリ[example-config-matlab](https://github.com/koki-yamada-lab/example-config-matlab)を参考にしてください．
+
+---
+
+## `resources/`ディレクトリ
+
+MATLABの`project`機能を使うと勝手に作られるディレクトリです．この中には，プロジェクト定義ファイルが格納されます．このディレクトリはちゃんとgitで管理しましょう．
+
+### MATLABの`project`
+
+`project`を使う検索パスと依存関係を管理することができます．`addpath`とかを書かなくてよくなるので，結構便利です．また，どのMATLABのtoolboxに依存しているかもすぐにわかるようになったり，自作の関数名を変えたくなった時に一括で変えることができたりします．
+
+
+[参考: プロジェクトの作成](https://jp.mathworks.com/help/matlab/matlab_prog/create-projects.html#d126e68402)
+[参考: プロジェクトファイルの管理](https://jp.mathworks.com/help/matlab/matlab_prog/manage-project-files.html#mw_535874f0-50f6-4a95-8569-9e72559ced41)
+
+---
+
+## `tests`ディレクトリ
+
+このディレクトリにはテストコードを置きます．MATLABのテストコードの書き方は以下を参考にしましょう．`pytest`でできることは大抵MATLABでもできると思います．色々と書き方はありますが，クラスベースのユニットテストがおすすめです．`pytest`の使い方がわかっていれば，なんとなくでも使えると思います．
+
+### MATLAB公式のテストコードに関するドキュメント
+
+とりあえず，[ユニットテストの記述](https://jp.mathworks.com/help/matlab/write-unit-tests.html?s_tid=CRUX_lftnav)のドキュメントを読めば使い方はわかると思います．特に役に立つドキュメントを以下にまとめて置きます．
+
+- [クラスベースのユニットテスト](https://jp.mathworks.com/help/matlab/matlab_prog/class-based-unit-tests.html)
+- [検証、アサーション、その他の検定の表](https://jp.mathworks.com/help/matlab/matlab_prog/types-of-qualifications.html)
+- [クラスを使用するセットアップ コードと破棄コードの記述](https://jp.mathworks.com/help/matlab/matlab_prog/write-setup-and-teardown-code-using-classes.html)
+- [クラスベースのテストでのパラメーターの使用](https://jp.mathworks.com/help/matlab/matlab_prog/use-parameters-in-class-based-tests.html)
+
+---
+
+# まとめ
+
+このコーディングガイドラインを守って実装を進めていけば，ある程度品質が保たれたコードを書けると思います．結構たくさんルールを書いたので，見落としてしまうかもしれませんが，特に研究を始めたてのときはルールを厳守しつつ実装を進めることを意識してみてください．
