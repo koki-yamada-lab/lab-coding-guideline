@@ -58,7 +58,7 @@ img[alt~="center"] {
 
 https://github.com/koki-yamada-lab/lab-coding-guideline
 
-研究室運営でGitHubの運用方法やコードレビューについて公開されている資料があまりなかったので，他の研究室運営をされている方々にも使いやすくなるようCC BY-NC 4.0ライセンスで公開しました．この資料はMarpを使って書いているので，markdownで簡単に改変もできます．何か気づいた点があったり，改善した方が良い点があれば上記のGitHubリポジトリにIssue/Pull Requestをあげるか，下記，山田の連絡先までご連絡いただけるとありがたいです．
+研究室運営におけるGitHubの運用方法やコードレビューについて公開されている資料があまりなかったので，他の研究室運営をされている方々にも使いやすくなるようCC BY-NC 4.0ライセンスで公開しました．この資料はMarpを使って書いているので，markdownで簡単に改変もできます．何か気づいた点があったり，改善した方が良い点があれば上記のGitHubリポジトリにIssue/Pull Requestをあげるか，下記，山田の連絡先までご連絡いただけるとありがたいです．
 
 Twitter: [@KokiYamada6](https://x.com/KokiYamada6)
 E-mail: k-yamada@go.tuat.ac.jp
